@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-071816-90EF-KerenidisButterflyLambdaTwoRelativeDesign",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n=2^K$ for $K\\in\\mathbb{N}$ and let $W_n$ be the single-particle unitary of the single-pass unitary butterfly with independent uniformly random parameters, as defined in equations (13)–(14) of the paper. Write $V_n=\\Lambda^2\\mathbb{C}^n$ and $A(U)=\\Lambda^2(U)^{\\otimes 2}$ acting on $V_n\\otimes V_n$. Define the second-moment maps on $\\operatorname{End}(V_n\\otimes V_n)$ by\n$$\n\\Phi_B(Y)=\\mathbb{E}[A(W_n)Y A(W_n)^\\dagger],\\qquad\n\\Phi_H(Y)=\\int_{U(n)} A(U)Y A(U)^\\dagger\\,d\\mu_H(U),\n$$\nwhere $\\mu_H$ is normalized Haar probability on $U(n)$. For such maps, $F\\preceq G$ means that $G-F$ is completely positive.\n\nIs there a real constant $c$ and a natural number $N_0$ such that for every $K\\in\\mathbb{N}$ with $n=2^K\\geq N_0$, there is a real $\\varepsilon$ with $0\\leq\\varepsilon\\leq c/n$ satisfying\n$$\n(1-\\varepsilon)\\Phi_H\\preceq\\Phi_B\\preceq(1+\\varepsilon)\\Phi_H?\n$$\nThis is the relative $O(1/n)$ error assertion of Conjecture 20, equation (39).",
+          "title": "Kerenidis's Conjecture 20 on the relative exterior-square butterfly 2-design bound",
+          "value": "The conjecture concerns whether a depth-$2\\log_2 n$ butterfly can reproduce the Haar second moment in the two-particle representation in relative completely positive order. The proposed bound is a hypothesis of the sharp gradient-variance estimate in Theorem 19."
+        },
+        "zh": {
+          "statement": "设 $K\\in\\mathbb{N}$、$n=2^K$，$W_n$ 为原文公式（13）–（14）定义的单遍酉蝶形电路在单粒子空间上的酉矩阵，所有参数独立均匀随机。记 $V_n=\\Lambda^2\\mathbb{C}^n$ 为二阶外幂，$A(U)=\\Lambda^2(U)^{\\otimes 2}$ 作用于 $V_n\\otimes V_n$。在 $\\operatorname{End}(V_n\\otimes V_n)$ 上定义二阶矩映射\n$$\n\\Phi_B(Y)=\\mathbb{E}[A(W_n)Y A(W_n)^\\dagger],\\qquad\n\\Phi_H(Y)=\\int_{U(n)} A(U)Y A(U)^\\dagger\\,d\\mu_H(U),\n$$\n其中 $\\mu_H$ 是酉群 $U(n)$ 上归一化的 Haar 概率测度。记 $F\\preceq G$ 表示 $G-F$ 为完全正映射。\n\n是否存在实常数 $c$ 和自然数 $N_0$，使得对每个满足 $n=2^K\\geq N_0$ 的 $K\\in\\mathbb{N}$，均存在实数 $\\varepsilon$ 满足 $0\\leq\\varepsilon\\leq c/n$，且\n$$\n(1-\\varepsilon)\\Phi_H\\preceq\\Phi_B\\preceq(1+\\varepsilon)\\Phi_H?\n$$\n这正是猜想 20 公式（39）的相对 $O(1/n)$ 误差断言。",
+          "title": "Kerenidis 猜想 20：蝶形电路外平方二阶设计的相对误差界",
+          "value": "该猜想考察深度为 $2\\log_2 n$ 的蝶形电路能否在二粒子表示中按相对完全正序逼近 Haar 二阶矩。该误差界是原文定理 19 的精确梯度方差估计的一个假设。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Iordanis Kerenidis"
+        ],
+        "locator": "§IV, Conjecture 20, p. 16 (PDF p. 16), equations (38)–(39), relative CP inequalities. The circuit is specified in §III C, p. 10, equations (13)–(14), with RBS in equation (8), p. 8.",
+        "path": "README.md",
+        "prior_credit": "Iordanis Kerenidis proposed the relative multiplicative inequalities in Conjecture 20 of arXiv:2607.24014v2. The TrureTuring theorem result at the cited fixed commit refutes these inequalities with the quantified O(1/n) error. It establishes that a particular exterior-square minor vanishes for every circuit parameter assignment while the corresponding Haar fourth-power integral is strictly positive, forcing ε ≥ 1 from the lower inequality for K ≥ 2. The separate fixed-point dimension sentence in Conjecture 20 is recorded as a distinct question.",
+        "revision": "d4b8a1458cca7839a379655f1852b5255c1bcfb2",
+        "sha256": "963842b484c3c3772f28040660dae7c16d27b9c29a59623950a26d9e5c72abd8"
+      },
+      "state": "preparing",
+      "target_digest": "33f39a55bb205fdb3f24e9ae741a06159f7193197a46a178653c732d83d102a8"
+    }
+  }
 }
