@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Is there a real constant $c$ and a natural number $N_0$ such that for every $K\\in\\mathbb{N}$ with $n=2^K\\geq N_0$, there is a real $\\varepsilon$ with $0\\leq\\varepsilon\\leq c/n$ satisfying",
+      "id": "size-and-threshold",
+      "lean_fragment": "def wishpool_target_prop : Prop := ∃ (c : ℝ) (N₀ : ℕ), ∀ K : ℕ, N₀ ≤ 2^K →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Index the $n$ modes by binary strings of length $K$, identifying bit $0$ with stride $1$. In layer $\\ell=1,\\ldots,K$, apply the full-width phase diagonal $D_\\ell$ followed by the disjoint RBS blocks $R_\\ell$ on pairs that differ only in bit $\\ell-1$. The single-particle diagonal entry at mode $j$ is",
+      "id": "stride-and-layer-order",
+      "lean_fragment": "noncomputable def KerenidisButterfly.layer {K : ℕ} (p : KerenidisButterfly.Parameters K) (l : Fin K) : Matrix (KerenidisButterfly.Mode K) (KerenidisButterfly.Mode K) ℂ :=\n  KerenidisButterfly.rbs p l * KerenidisButterfly.phase p l\n\nnoncomputable def KerenidisButterfly.circuit (K : ℕ) (p : KerenidisButterfly.Parameters K) : Matrix (KerenidisButterfly.Mode K) (KerenidisButterfly.Mode K) ℂ :=\n  ((List.finRange K).reverse.map (KerenidisButterfly.layer p)).prod",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each RBS block has matrix $\\begin{pmatrix}\\cos\\theta&\\sin\\theta\\\\-\\sin\\theta&\\cos\\theta\\end{pmatrix}$ in the two-mode basis.",
+      "id": "rbs-block",
+      "lean_fragment": "noncomputable def KerenidisButterfly.rbs {K : ℕ} (p : KerenidisButterfly.Parameters K) (l : Fin K) : Matrix (KerenidisButterfly.Mode K) (KerenidisButterfly.Mode K) ℂ :=\n  (blockDiagonal fun q : KerenidisButterfly.Rest l =>\n    (Matrix.planeConformalMatrix (Real.cos (p (.inl ⟨l,q⟩)) : ℂ)\n      (-(Real.sin (p (.inl ⟨l,q⟩)) : ℂ)) (by\n        have h := congrArg Complex.ofReal (Real.cos_sq_add_sin_sq (p (.inl ⟨l,q⟩)))\n        simp only [Complex.ofReal_add, Complex.ofReal_pow, Complex.ofReal_one] at h\n        rw [neg_sq, h]\n        exact one_ne_zero)).val).submatrix\n    (Equiv.piSplitAt l (fun _ => Fin 2)) (Equiv.piSplitAt l (fun _ => Fin 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(D_\\ell)_{jj}=\\exp\\!\\left(i\\left(\\tfrac12\\sum_{a=0}^{n-1}\\varphi_{\\ell,a}-\\varphi_{\\ell,j}\\right)\\right).",
+      "id": "phase-layer",
+      "lean_fragment": "noncomputable def KerenidisButterfly.phase {K : ℕ} (p : KerenidisButterfly.Parameters K) (l : Fin K) : Matrix (KerenidisButterfly.Mode K) (KerenidisButterfly.Mode K) ℂ :=\n  diagonal fun j => (Circle.exp ((∑ i : KerenidisButterfly.Mode K, p (.inr (l,i))) / 2 - p (.inr (l,j))) : ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All RBS angles and all phase angles are independent uniform variables on $[0,2\\pi)$.",
+      "id": "parameter-law",
+      "lean_fragment": "noncomputable def KerenidisButterfly.parameterMeasure (K : ℕ) : Measure (KerenidisButterfly.Parameters K) :=\n  Measure.pi fun _ => ProbabilityTheory.cond volume (Ico 0 (2 * Real.pi))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $V_n=\\Lambda^2\\mathbb{C}^n$ and $A(U)=\\Lambda^2(U)^{\\otimes 2}$ acting on $V_n\\otimes V_n$.",
+      "id": "exterior-square-and-two-copies",
+      "lean_fragment": "abbrev KerenidisButterfly.Wedge (K : ℕ) := {p : KerenidisButterfly.Mode K × KerenidisButterfly.Mode K //\n  finFunctionFinEquiv p.1 < finFunctionFinEquiv p.2}\n\nnoncomputable def KerenidisButterfly.exteriorSquare {K : ℕ} (W : Matrix (KerenidisButterfly.Mode K) (KerenidisButterfly.Mode K) ℂ) :\n    Matrix (KerenidisButterfly.Wedge K) (KerenidisButterfly.Wedge K) ℂ := fun i j =>\n  W i.1.1 j.1.1 * W i.1.2 j.1.2 - W i.1.1 j.1.2 * W i.1.2 j.1.1\n\nabbrev KerenidisButterfly.TwoCopy (K : ℕ) := KerenidisButterfly.Wedge K × KerenidisButterfly.Wedge K\n\nnoncomputable def KerenidisButterfly.secondAction {K : ℕ} (W : Matrix (KerenidisButterfly.Mode K) (KerenidisButterfly.Mode K) ℂ) :\n    Matrix (KerenidisButterfly.TwoCopy K) (KerenidisButterfly.TwoCopy K) ℂ := KerenidisButterfly.exteriorSquare W ⊗ₖ KerenidisButterfly.exteriorSquare W",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\Phi_B(Y)=\\mathbb{E}[A(W_n)Y A(W_n)^\\dagger],\\qquad\n\\Phi_H(Y)=\\int_{U(n)} A(U)Y A(U)^\\dagger\\,d\\mu_H(U),",
+      "id": "butterfly-and-haar-twirls",
+      "lean_fragment": "noncomputable def KerenidisButterfly.twirl {K : ℕ} {X : Type*} [MeasurableSpace X] (μ : Measure X)\n    (W : X → Matrix (KerenidisButterfly.Mode K) (KerenidisButterfly.Mode K) ℂ) (Y : Matrix (KerenidisButterfly.TwoCopy K) (KerenidisButterfly.TwoCopy K) ℂ) :\n    Matrix (KerenidisButterfly.TwoCopy K) (KerenidisButterfly.TwoCopy K) ℂ :=\n  fun i j => ∫ p, (KerenidisButterfly.secondAction (W p) * Y * (KerenidisButterfly.secondAction (W p))ᴴ) i j ∂μ\n\nnoncomputable def KerenidisButterfly.butterflyMoment (K : ℕ) := KerenidisButterfly.twirl (KerenidisButterfly.parameterMeasure K) (KerenidisButterfly.circuit K)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$F\\preceq G$ means that $G-F$ is completely positive.",
+      "id": "completely-positive-order",
+      "lean_fragment": "noncomputable def KerenidisButterfly.CPLe {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (F G : Matrix ι ι ℂ → Matrix ι ι ℂ) : Prop :=\n  ∃ H : CompletelyPositiveMap (CStarMatrix ι ι ℂ) (CStarMatrix ι ι ℂ),\n    ∀ Y, CStarMatrix.ofMatrix.symm (H (CStarMatrix.ofMatrix Y)) = G Y - F Y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is there a real constant $c$ and a natural number $N_0$ such that for every $K\\in\\mathbb{N}$ with $n=2^K\\geq N_0$, there is a real $\\varepsilon$ with $0\\leq\\varepsilon\\leq c/n$ satisfying\n$$\n(1-\\varepsilon)\\Phi_H\\preceq\\Phi_B\\preceq(1+\\varepsilon)\\Phi_H?\n$$\nThis is the relative $O(1/n)$ error assertion of Conjecture 20, equation (39).",
+      "id": "uniform-relative-error",
+      "lean_fragment": "def wishpool_target_prop : Prop := ∃ (c : ℝ) (N₀ : ℕ), ∀ K : ℕ, N₀ ≤ 2^K →\n  ∃ ε : ℝ, 0 ≤ ε ∧ ε ≤ c / (2^K : ℕ) ∧\n    KerenidisButterfly.CPLe (fun Y => (1-ε) • KerenidisButterfly.haarMoment K Y) (KerenidisButterfly.butterflyMoment K) ∧\n    KerenidisButterfly.CPLe (KerenidisButterfly.butterflyMoment K) (fun Y => (1+ε) • KerenidisButterfly.haarMoment K Y)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d4b8a1458cca7839a379655f1852b5255c1bcfb2",
+  "reading": {
+    "en": {
+      "contribution": "The fixed proposition expresses the multiplicative inequalities in equation (39), with a uniform constant and threshold and both inequalities at the same error. A fixed TrureTuring declaration gives a disproof of that proposition.",
+      "credit": "Iordanis Kerenidis proposed Conjecture 20 in arXiv:2607.24014v2, page 16. TrureTuring supplies the formal disproof at commit 1161e97e2525bf5f234321685d4420c8c52f30a4, theorem ButterflyLambdaTwoRelativeDesignRefutation.result.",
+      "motivation": "Kerenidis uses a relative comparison of the exterior-square butterfly and Haar second moments to derive the sharp first-layer phase-gradient variance in Theorem 19. The comparison concerns the literal depth-2 log₂ n circuit.",
+      "statement": "Let $n=2^K$ for $K\\in\\mathbb{N}$ and let $W_n$ be the single-particle unitary of the single-pass unitary butterfly with independent uniformly random parameters, as defined in equations (13)–(14) of the paper. Write $V_n=\\Lambda^2\\mathbb{C}^n$ and $A(U)=\\Lambda^2(U)^{\\otimes 2}$ acting on $V_n\\otimes V_n$. Define the second-moment maps on $\\operatorname{End}(V_n\\otimes V_n)$ by\n$$\n\\Phi_B(Y)=\\mathbb{E}[A(W_n)Y A(W_n)^\\dagger],\\qquad\n\\Phi_H(Y)=\\int_{U(n)} A(U)Y A(U)^\\dagger\\,d\\mu_H(U),\n$$\nwhere $\\mu_H$ is normalized Haar probability on $U(n)$. For such maps, $F\\preceq G$ means that $G-F$ is completely positive.\n\nIs there a real constant $c$ and a natural number $N_0$ such that for every $K\\in\\mathbb{N}$ with $n=2^K\\geq N_0$, there is a real $\\varepsilon$ with $0\\leq\\varepsilon\\leq c/n$ satisfying\n$$\n(1-\\varepsilon)\\Phi_H\\preceq\\Phi_B\\preceq(1+\\varepsilon)\\Phi_H?\n$$\nThis is the relative $O(1/n)$ error assertion of Conjecture 20, equation (39).",
+      "title": "Kerenidis's Conjecture 20 on the relative exterior-square butterfly 2-design bound"
+    },
+    "zh": {
+      "contribution": "冻结命题固定公式（39）的乘性不等式，要求统一的常数与阈值，并要求上下界使用同一个误差量。TrureTuring 的固定声明给出了该命题的否证。",
+      "credit": "Iordanis Kerenidis 在 arXiv:2607.24014v2 第 16 页提出猜想 20。公式（39）的形式化否证归于 TrureTuring 提交 1161e97e2525bf5f234321685d4420c8c52f30a4 中的定理 ButterflyLambdaTwoRelativeDesignRefutation.result。",
+      "motivation": "Kerenidis 在定理 19 中用蝶形电路外平方表示的相对 Haar 二阶矩比较推导首层相位参数的精确梯度方差阶。该比较针对深度为 2 log₂ n 的单遍电路。",
+      "statement": "设 $K\\in\\mathbb{N}$、$n=2^K$，$W_n$ 为原文公式（13）–（14）定义的单遍酉蝶形电路在单粒子空间上的酉矩阵，所有参数独立均匀随机。记 $V_n=\\Lambda^2\\mathbb{C}^n$ 为二阶外幂，$A(U)=\\Lambda^2(U)^{\\otimes 2}$ 作用于 $V_n\\otimes V_n$。在 $\\operatorname{End}(V_n\\otimes V_n)$ 上定义二阶矩映射\n$$\n\\Phi_B(Y)=\\mathbb{E}[A(W_n)Y A(W_n)^\\dagger],\\qquad\n\\Phi_H(Y)=\\int_{U(n)} A(U)Y A(U)^\\dagger\\,d\\mu_H(U),\n$$\n其中 $\\mu_H$ 是酉群 $U(n)$ 上归一化的 Haar 概率测度。记 $F\\preceq G$ 表示 $G-F$ 为完全正映射。\n\n是否存在实常数 $c$ 和自然数 $N_0$，使得对每个满足 $n=2^K\\geq N_0$ 的 $K\\in\\mathbb{N}$，均存在实数 $\\varepsilon$ 满足 $0\\leq\\varepsilon\\leq c/n$，且\n$$\n(1-\\varepsilon)\\Phi_H\\preceq\\Phi_B\\preceq(1+\\varepsilon)\\Phi_H?\n$$\n这正是猜想 20 公式（39）的相对 $O(1/n)$ 误差断言。",
+      "title": "Kerenidis 猜想 20：蝶形电路外平方二阶设计的相对误差界"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-071816-90EF-KerenidisButterflyLambdaTwoRelativeDesign",
+  "review_scope": {
+    "boundary_cases": "At K = 0 the ordered wedge index is empty. The statement is eventual and a threshold N₀ ≥ 4 restricts it to K ≥ 2 while preserving the existence of a threshold. The threshold is on 2^K, its comparison is inclusive, and the denominator is positive at every K.",
+    "correspondence": {
+      "conclusion": "One real constant and one natural threshold work for every admitted power-of-two size. Each admitted size must admit a nonnegative real error at most c/n making both completely positive inequalities true.",
+      "correspondence": "The Lean declarations Mode, layer, circuit, parameterMeasure, exteriorSquare, secondAction, butterflyMoment, haarMoment and CPLe realize these objects. The final proposition puts the two CP comparisons in the same existential error scope and uses the correct lower and upper scales.",
+      "definitions": "The circuit is the increasing-stride phase-then-RBS circuit of §III C, equations (13) and (14). Equation (8) supplies the RBS block and §IV C on page 15 supplies the independent uniform angle law. The two moment maps act on endomorphisms of the tensor square of the exterior square.",
+      "hypotheses": "The size is a power of two, with a natural exponent and an eventual natural threshold. The butterfly draws all RBS and phase angles independently from uniform probability on [0, 2π). The comparator is normalized Haar on U(n).",
+      "reviewer": "site-review-r_Wew4ABN5Q9yHaDfROl_vJZXeqwzpO7ZM7KDx0wqaE",
+      "scope": "The fixed proposition is the relative error assertion in equation (39), with equation (38) defining its map. Conjecture 20’s closing fixed-point dimension sentence has its own coordinate on page 16. Theorem 19’s gradient estimates and Theorem 16’s one-copy result have distinct scopes.",
+      "source_statement": "Kerenidis, arXiv:2607.24014v2, §IV C, page 16, Conjecture 20, equations (38) and (39), asserts that the uniformly initialized unitary butterfly in the antisymmetric two-particle representation is a relative-error two-design with error of order 1/n."
+    },
+    "dependencies": "The target uses the frozen Mathlib matrix and CP infrastructure, the product of normalized restricted Lebesgue measures, and compact-group Haar. Kerenidis supplies the source conjecture. The pinned TrureTuring declaration supplies the disproof and serves as the import in Solution.lean.",
+    "domains": "The binary mode type has 2^K elements, the ordered wedge basis has strictly increasing mode pairs, and matrices indexed by the product of two ordered wedge bases represent complex endomorphisms. Haar probability is on the compact full complex unitary group of the mode space.",
+    "nonvacuity": "Powers of two exceed every fixed natural threshold, and arbitrarily large ones have nonempty exterior-square spaces. Both order inequalities constrain the actual moment maps on this domain, including the ε < 1 range forced by a fixed c at large sizes.",
+    "preparer": "site-publication-d4b8a1458cca7839a379655f1852b5255c1bcfb2",
+    "reviewer": "site-review-r_Wew4ABN5Q9yHaDfROl_vJZXeqwzpO7ZM7KDx0wqaE",
+    "source_sha256": "963842b484c3c3772f28040660dae7c16d27b9c29a59623950a26d9e5c72abd8",
+    "target_digest": "33f39a55bb205fdb3f24e9ae741a06159f7193197a46a178653c732d83d102a8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Iordanis Kerenidis"
+    ],
+    "locator": "§IV, Conjecture 20, p. 16 (PDF p. 16), equations (38)–(39), relative CP inequalities. The circuit is specified in §III C, p. 10, equations (13)–(14), with RBS in equation (8), p. 8.",
+    "path": "README.md",
+    "prior_credit": "Iordanis Kerenidis proposed the relative multiplicative inequalities in Conjecture 20 of arXiv:2607.24014v2. The TrureTuring theorem result at the cited fixed commit refutes these inequalities with the quantified O(1/n) error. It establishes that a particular exterior-square minor vanishes for every circuit parameter assignment while the corresponding Haar fourth-power integral is strictly positive, forcing ε ≥ 1 from the lower inequality for K ≥ 2. The separate fixed-point dimension sentence in Conjecture 20 is recorded as a distinct question.",
+    "revision": "d4b8a1458cca7839a379655f1852b5255c1bcfb2",
+    "sha256": "963842b484c3c3772f28040660dae7c16d27b9c29a59623950a26d9e5c72abd8"
+  },
+  "source_digest": "963842b484c3c3772f28040660dae7c16d27b9c29a59623950a26d9e5c72abd8",
+  "sources": {
+    "README.md": {
+      "sha256": "963842b484c3c3772f28040660dae7c16d27b9c29a59623950a26d9e5c72abd8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap\nimport Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.Complex.Circle\nimport Mathlib.LinearAlgebra.Matrix.Permutation\nimport Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic\nimport Mathlib.Topology.Algebra.Star.Unitary\n\nopen Matrix MeasureTheory Set TopologicalSpace\nopen scoped BigOperators Matrix ComplexOrder MatrixOrder CStarAlgebra Kronecker\n\nabbrev KerenidisButterfly.Mode (K : ℕ) := Fin K → Fin 2\nabbrev KerenidisButterfly.Rest {K : ℕ} (l : Fin K) := {i : Fin K // i ≠ l} → Fin 2\nabbrev KerenidisButterfly.AngleIndex (K : ℕ) := (Σ l : Fin K, KerenidisButterfly.Rest l) ⊕ (Fin K × KerenidisButterfly.Mode K)\nabbrev KerenidisButterfly.Parameters (K : ℕ) := KerenidisButterfly.AngleIndex K → ℝ\n\nnoncomputable def KerenidisButterfly.rbs {K : ℕ} (p : KerenidisButterfly.Parameters K) (l : Fin K) : Matrix (KerenidisButterfly.Mode K) (KerenidisButterfly.Mode K) ℂ :=\n  (blockDiagonal fun q : KerenidisButterfly.Rest l =>\n    (Matrix.planeConformalMatrix (Real.cos (p (.inl ⟨l,q⟩)) : ℂ)\n      (-(Real.sin (p (.inl ⟨l,q⟩)) : ℂ)) (by\n        have h := congrArg Complex.ofReal (Real.cos_sq_add_sin_sq (p (.inl ⟨l,q⟩)))\n        simp only [Complex.ofReal_add, Complex.ofReal_pow, Complex.ofReal_one] at h\n        rw [neg_sq, h]\n        exact one_ne_zero)).val).submatrix\n    (Equiv.piSplitAt l (fun _ => Fin 2)) (Equiv.piSplitAt l (fun _ => Fin 2))\n\nnoncomputable def KerenidisButterfly.phase {K : ℕ} (p : KerenidisButterfly.Parameters K) (l : Fin K) : Matrix (KerenidisButterfly.Mode K) (KerenidisButterfly.Mode K) ℂ :=\n  diagonal fun j => (Circle.exp ((∑ i : KerenidisButterfly.Mode K, p (.inr (l,i))) / 2 - p (.inr (l,j))) : ℂ)\n\nnoncomputable def KerenidisButterfly.layer {K : ℕ} (p : KerenidisButterfly.Parameters K) (l : Fin K) : Matrix (KerenidisButterfly.Mode K) (KerenidisButterfly.Mode K) ℂ :=\n  KerenidisButterfly.rbs p l * KerenidisButterfly.phase p l\n\nnoncomputable def KerenidisButterfly.circuit (K : ℕ) (p : KerenidisButterfly.Parameters K) : Matrix (KerenidisButterfly.Mode K) (KerenidisButterfly.Mode K) ℂ :=\n  ((List.finRange K).reverse.map (KerenidisButterfly.layer p)).prod\n\nnoncomputable def KerenidisButterfly.parameterMeasure (K : ℕ) : Measure (KerenidisButterfly.Parameters K) :=\n  Measure.pi fun _ => ProbabilityTheory.cond volume (Ico 0 (2 * Real.pi))\n\nabbrev KerenidisButterfly.Wedge (K : ℕ) := {p : KerenidisButterfly.Mode K × KerenidisButterfly.Mode K //\n  finFunctionFinEquiv p.1 < finFunctionFinEquiv p.2}\n\nnoncomputable def KerenidisButterfly.exteriorSquare {K : ℕ} (W : Matrix (KerenidisButterfly.Mode K) (KerenidisButterfly.Mode K) ℂ) :\n    Matrix (KerenidisButterfly.Wedge K) (KerenidisButterfly.Wedge K) ℂ := fun i j =>\n  W i.1.1 j.1.1 * W i.1.2 j.1.2 - W i.1.1 j.1.2 * W i.1.2 j.1.1\n\nabbrev KerenidisButterfly.TwoCopy (K : ℕ) := KerenidisButterfly.Wedge K × KerenidisButterfly.Wedge K\n\nnoncomputable def KerenidisButterfly.secondAction {K : ℕ} (W : Matrix (KerenidisButterfly.Mode K) (KerenidisButterfly.Mode K) ℂ) :\n    Matrix (KerenidisButterfly.TwoCopy K) (KerenidisButterfly.TwoCopy K) ℂ := KerenidisButterfly.exteriorSquare W ⊗ₖ KerenidisButterfly.exteriorSquare W\n\nnoncomputable def KerenidisButterfly.twirl {K : ℕ} {X : Type*} [MeasurableSpace X] (μ : Measure X)\n    (W : X → Matrix (KerenidisButterfly.Mode K) (KerenidisButterfly.Mode K) ℂ) (Y : Matrix (KerenidisButterfly.TwoCopy K) (KerenidisButterfly.TwoCopy K) ℂ) :\n    Matrix (KerenidisButterfly.TwoCopy K) (KerenidisButterfly.TwoCopy K) ℂ :=\n  fun i j => ∫ p, (KerenidisButterfly.secondAction (W p) * Y * (KerenidisButterfly.secondAction (W p))ᴴ) i j ∂μ\n\nnoncomputable def KerenidisButterfly.butterflyMoment (K : ℕ) := KerenidisButterfly.twirl (KerenidisButterfly.parameterMeasure K) (KerenidisButterfly.circuit K)\n\nabbrev KerenidisButterfly.Unitary (K : ℕ) := unitary (CStarMatrix (KerenidisButterfly.Mode K) (KerenidisButterfly.Mode K) ℂ)\n\nprivate noncomputable instance KerenidisButterfly.unitaryMeasurable (K : ℕ) : MeasurableSpace (KerenidisButterfly.Unitary K) := borel (KerenidisButterfly.Unitary K)\n\nnoncomputable def KerenidisButterfly.haarProbability (K : ℕ) : Measure (KerenidisButterfly.Unitary K) := by\n  letI : BorelSpace (KerenidisButterfly.Unitary K) := ⟨rfl⟩\n  letI : CompactSpace (KerenidisButterfly.Unitary K) := by\n    let : FiniteDimensional ℂ (CStarMatrix (KerenidisButterfly.Mode K) (KerenidisButterfly.Mode K) ℂ) :=\n      Module.Finite.equiv (CStarMatrix.ofMatrixL (m := KerenidisButterfly.Mode K) (n := KerenidisButterfly.Mode K) (A := ℂ)).toLinearEquiv\n    let : ProperSpace (CStarMatrix (KerenidisButterfly.Mode K) (KerenidisButterfly.Mode K) ℂ) := FiniteDimensional.proper ℂ _\n    apply isCompact_iff_compactSpace.mp\n    have hclosed : IsClosed (unitary (CStarMatrix (KerenidisButterfly.Mode K) (KerenidisButterfly.Mode K) ℂ) : Set (CStarMatrix (KerenidisButterfly.Mode K) (KerenidisButterfly.Mode K) ℂ)) :=\n      isClosed_unitary (R := CStarMatrix (KerenidisButterfly.Mode K) (KerenidisButterfly.Mode K) ℂ)\n    apply (isCompact_closedBall (0 : CStarMatrix (KerenidisButterfly.Mode K) (KerenidisButterfly.Mode K) ℂ) 1).of_isClosed_subset hclosed\n    intro U hU\n    rw [Metric.mem_closedBall, dist_zero_right]\n    exact le_of_eq (CStarRing.norm_coe_unitary ⟨U,hU⟩)\n  exact Measure.haarMeasure ⊤\n\nnoncomputable def KerenidisButterfly.haarMoment (K : ℕ) := KerenidisButterfly.twirl (KerenidisButterfly.haarProbability K)\n  (fun U => CStarMatrix.ofMatrix.symm U.1)\n\nnoncomputable def KerenidisButterfly.CPLe {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (F G : Matrix ι ι ℂ → Matrix ι ι ℂ) : Prop :=\n  ∃ H : CompletelyPositiveMap (CStarMatrix ι ι ℂ) (CStarMatrix ι ι ℂ),\n    ∀ Y, CStarMatrix.ofMatrix.symm (H (CStarMatrix.ofMatrix Y)) = G Y - F Y\n\ndef wishpool_target_prop : Prop := ∃ (c : ℝ) (N₀ : ℕ), ∀ K : ℕ, N₀ ≤ 2^K →\n  ∃ ε : ℝ, 0 ≤ ε ∧ ε ≤ c / (2^K : ℕ) ∧\n    KerenidisButterfly.CPLe (fun Y => (1-ε) • KerenidisButterfly.haarMoment K Y) (KerenidisButterfly.butterflyMoment K) ∧\n    KerenidisButterfly.CPLe (KerenidisButterfly.butterflyMoment K) (fun Y => (1+ε) • KerenidisButterfly.haarMoment K Y)\n",
+    "state": "preparing",
+    "target_digest": "33f39a55bb205fdb3f24e9ae741a06159f7193197a46a178653c732d83d102a8"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Equality is included. An eventual threshold may exclude the small sizes where the wedge basis is empty or one-dimensional.",
+      "clause": "size-and-threshold",
+      "conclusion": "Every K at or above the threshold in size must admit an error satisfying the subsequent bound and CP conditions.",
+      "definitions": "Mode K is Fin K → Fin 2 and its cardinality is the dimension 2^K used by the threshold.",
+      "dependencies": "The binary mode model is given by Mode and agrees with the size and indexing in §III C, page 10.",
+      "hypotheses": "The threshold tests the power-of-two size itself with a weak inequality, as in the frozen question.",
+      "nonvacuity": "The sequence 2^K is unbounded, so the universal condition always covers arbitrarily large sizes.",
+      "quantifiers": "The natural threshold N₀ is selected once before the universal quantifier over natural K.",
+      "scope_and_credit": "The power-of-two restriction comes from Kerenidis’s butterfly architecture and the eventual threshold spells out his O(1/n) claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For K = 0 the product is empty and gives the identity. The eventual statement permits the threshold to omit this size.",
+      "clause": "stride-and-layer-order",
+      "conclusion": "The reversed product acts in increasing-stride order, with the phase diagonal acting before the RBS blocks in each layer.",
+      "definitions": "Rest l fixes the other bits and the RBS submatrix varies bit l. A layer is the matrix product rbs p l times phase p l.",
+      "dependencies": "The ordered product is equation (13) and its factors are equation (14), using the phase and RBS declarations.",
+      "hypotheses": "Bit zero has stride one and bit l has stride 2^l in Lean’s zero-based layer indexing.",
+      "nonvacuity": "For positive K every bit appears once and each RBS layer has disjoint pairs covering the modes.",
+      "quantifiers": "Every layer appears once at each dimension and parameter assignment, with its own angle indices.",
+      "scope_and_credit": "Kerenidis specifies a single pass with full-width phases and increasing strides in §III C, page 10.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Cosine squared plus sine squared equals one for all angles, including the zero endpoint.",
+      "clause": "rbs-block",
+      "conclusion": "The block realizes the one-particle portion of equation (8) in the displayed two-mode basis.",
+      "definitions": "The block has cosine on the diagonal, positive sine at upper right and negative sine at lower left in the displayed ordering.",
+      "dependencies": "Mathlib supplies planeConformalMatrix and the trigonometric identity witnessed in Target.lean.",
+      "hypotheses": "The sum in AngleIndex supplies distinct RBS coordinates. The equivalence piSplitAt assembles the disjoint blocks.",
+      "nonvacuity": "At every active layer the pairing covers the full mode space and each block is defined at every angle.",
+      "quantifiers": "There is one real RBS angle for each layer and for each assignment q to the other bits.",
+      "scope_and_credit": "The source gate is equation (8), page 8, in the disjoint pair layer of equation (14), page 10.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The expression has unit modulus for every real phase assignment and permits the all-zero assignment.",
+      "clause": "phase-layer",
+      "conclusion": "Circle.exp of half the total angle sum minus the selected angle supplies the complex diagonal entry.",
+      "definitions": "The unoccupied modes contribute their vacuum phases. The occupied mode contributes the opposite half-angle, giving half the full sum minus the occupied-mode angle.",
+      "dependencies": "The diagonal and Circle.exp encode the Rz basis actions stated immediately below equation (14), page 10.",
+      "hypotheses": "The phase layer covers all n modes before the RBS layer, using separate coordinates in AngleIndex.",
+      "nonvacuity": "The mode sum is finite at every dimension and the phase diagonal is defined on all parameter assignments.",
+      "quantifiers": "Each layer and mode has a real phase coordinate, and the diagonal formula applies for every mode j.",
+      "scope_and_credit": "Kerenidis specifies the Rz convention in §III C. The frozen diagonal retains the common vacuum factor.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint 2π is excluded and endpoints have zero Lebesgue mass. With no parameters the law is concentrated on the empty assignment.",
+      "clause": "parameter-law",
+      "conclusion": "Integration of the circuit action against the product law gives the butterfly moment in equation (38).",
+      "definitions": "Conditioning real volume on Ico 0 (2 * Real.pi) implements normalized uniform probability on the half-open interval.",
+      "dependencies": "Target.lean uses Measure.pi, volume, ProbabilityTheory.cond and the independently defined circuit.",
+      "hypotheses": "The law uses one coordinate per RBS block and a separate coordinate per mode phase at each layer.",
+      "nonvacuity": "The interval has finite positive volume, so each conditional coordinate law and its finite product are probability measures.",
+      "quantifiers": "Every angle coordinate has the same marginal law and all coordinates are sampled jointly from their product.",
+      "scope_and_credit": "Page 15, §IV C, states the independent uniform angle law used in Conjecture 20 on page 16.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Strict ordering discards repeated modes. The wedge basis is empty at the single-particle dimension one.",
+      "clause": "exterior-square-and-two-copies",
+      "conclusion": "The Kronecker square acts on the tensor square of Λ²ℂⁿ and the twirl accepts endomorphisms of that space.",
+      "definitions": "Wedge is indexed by strictly ordered mode pairs. Its matrix coefficients are the two-by-two minors, and TwoCopy indexes the tensor square.",
+      "dependencies": "The target uses exteriorSquare for minors, secondAction for the Kronecker square and TwoCopy for the product of basis indices.",
+      "hypotheses": "Both tensor factors use the same exterior-square action of the same U.",
+      "nonvacuity": "At K = 2 the wedge basis has six vectors, so the two-copy endomorphism comparison has a nontrivial domain.",
+      "quantifiers": "The action is defined for each single-particle matrix U in either ensemble.",
+      "scope_and_credit": "Equation (38) uses two exterior copies. Kerenidis contrasts this with Theorem 16’s single exterior copy on page 16.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula applies to Y = 0 as well. Haar uses the compact group itself as the mass-one normalizer.",
+      "clause": "butterfly-and-haar-twirls",
+      "conclusion": "The two specializations supply the butterfly and Haar second moments compared in equation (39).",
+      "definitions": "Conjugation uses secondAction and its adjoint, and matrix entries are integrated coordinatewise.",
+      "dependencies": "The target specializes twirl to the angle law and to Measure.haarMeasure ⊤ using the unitary subtype.",
+      "hypotheses": "butterflyMoment uses the product angle law and the circuit. haarMoment uses normalized Haar on the full compact unitary group.",
+      "nonvacuity": "Each law has mass one, and the finite-dimensional conjugation integrands are continuous and bounded on their compact supports.",
+      "quantifiers": "At each K the twirl is defined on every complex two-copy endomorphism Y.",
+      "scope_and_credit": "Kerenidis gives the butterfly twirl in equation (38) and specifies the corresponding Haar second moment on page 16.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak order permits equality since the zero difference is completely positive.",
+      "clause": "completely-positive-order",
+      "conclusion": "The difference is G minus F, which preserves the direction of the two comparisons in equation (39).",
+      "definitions": "CompletelyPositiveMap gives complex linearity and positivity on every finite matrix amplification.",
+      "dependencies": "The CStarMatrix conversions identify the matrix algebra used by the raw moment actions with the domain and codomain of the Mathlib CP map.",
+      "hypotheses": "Both F and G act on the same complex matrix algebra of two-copy endomorphisms.",
+      "nonvacuity": "The finite amplification condition includes the unamplified positive cone and requires positivity on that cone.",
+      "quantifiers": "For each comparison a completely positive map H must agree with the difference on every Y.",
+      "scope_and_credit": "Kerenidis specifies completely positive order immediately below equation (39), page 16.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero error is allowed and eventual large n makes the bound strictly less than one for every fixed c.",
+      "clause": "uniform-relative-error",
+      "conclusion": "The conjunction requires both CP comparisons of equation (39) with the same error and the relative O(1/n) bound.",
+      "definitions": "The real scalar factors are one minus and one plus ε on the Haar moment, and the butterfly moment is between them.",
+      "dependencies": "The two comparisons use CPLe and the two explicit twirls. The fixed upstream claim has the same quantifier order and terms.",
+      "hypotheses": "The error is nonnegative and at most c/2^K. Its existence at arbitrarily large positive dimensions implies c ≥ 0.",
+      "nonvacuity": "The unbounded sequence of powers of two makes the common constant an actual decay requirement on arbitrarily large matrices.",
+      "quantifiers": "One real c and natural N₀ precede the universal K. A single real ε chosen for that K is used in both inequalities.",
+      "scope_and_credit": "Kerenidis states equation (39). The pinned TrureTuring result negates it using its lower comparison. The closing dimension sentence has its own coordinate.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "eff2e160bebed451d0a2c50db6ba3f232ae09501a3fe07608ccc6e67da15e2f2",
+  "repository": "lean4human/L4H-20261210-071816-90EF-KerenidisButterflyLambdaTwoRelativeDesign",
+  "reviewer_operation": "site-review-r_Wew4ABN5Q9yHaDfROl_vJZXeqwzpO7ZM7KDx0wqaE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "This review accounts for the full assertion in equation (39) of Conjecture 20, including the single-pass architecture and randomization law, the exterior-square tensor-square action, the butterfly and Haar twirls of equation (38), the completely positive order, and the eventual uniform two-sided error bound. The closing fixed-point dimension sentence on page 16 is separately indexed in the review.",
+  "source_digest": "963842b484c3c3772f28040660dae7c16d27b9c29a59623950a26d9e5c72abd8",
+  "target_id": "proposition"
+}

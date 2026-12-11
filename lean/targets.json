@@ -24,6 +24,30 @@
           "value": "该猜想考察深度为 $2\\log_2 n$ 的蝶形电路能否在二粒子表示中按相对完全正序逼近 Haar 二阶矩。该误差界是原文定理 19 的精确梯度方差估计的一个假设。"
         }
       },
+      "review": {
+        "boundary_cases": "At K = 0 the ordered wedge index is empty. The statement is eventual and a threshold N₀ ≥ 4 restricts it to K ≥ 2 while preserving the existence of a threshold. The threshold is on 2^K, its comparison is inclusive, and the denominator is positive at every K.",
+        "correspondence": {
+          "conclusion": "One real constant and one natural threshold work for every admitted power-of-two size. Each admitted size must admit a nonnegative real error at most c/n making both completely positive inequalities true.",
+          "correspondence": "The Lean declarations Mode, layer, circuit, parameterMeasure, exteriorSquare, secondAction, butterflyMoment, haarMoment and CPLe realize these objects. The final proposition puts the two CP comparisons in the same existential error scope and uses the correct lower and upper scales.",
+          "definitions": "The circuit is the increasing-stride phase-then-RBS circuit of §III C, equations (13) and (14). Equation (8) supplies the RBS block and §IV C on page 15 supplies the independent uniform angle law. The two moment maps act on endomorphisms of the tensor square of the exterior square.",
+          "hypotheses": "The size is a power of two, with a natural exponent and an eventual natural threshold. The butterfly draws all RBS and phase angles independently from uniform probability on [0, 2π). The comparator is normalized Haar on U(n).",
+          "reviewer": "site-review-r_Wew4ABN5Q9yHaDfROl_vJZXeqwzpO7ZM7KDx0wqaE",
+          "scope": "The fixed proposition is the relative error assertion in equation (39), with equation (38) defining its map. Conjecture 20’s closing fixed-point dimension sentence has its own coordinate on page 16. Theorem 19’s gradient estimates and Theorem 16’s one-copy result have distinct scopes.",
+          "source_statement": "Kerenidis, arXiv:2607.24014v2, §IV C, page 16, Conjecture 20, equations (38) and (39), asserts that the uniformly initialized unitary butterfly in the antisymmetric two-particle representation is a relative-error two-design with error of order 1/n."
+        },
+        "dependencies": "The target uses the frozen Mathlib matrix and CP infrastructure, the product of normalized restricted Lebesgue measures, and compact-group Haar. Kerenidis supplies the source conjecture. The pinned TrureTuring declaration supplies the disproof and serves as the import in Solution.lean.",
+        "domains": "The binary mode type has 2^K elements, the ordered wedge basis has strictly increasing mode pairs, and matrices indexed by the product of two ordered wedge bases represent complex endomorphisms. Haar probability is on the compact full complex unitary group of the mode space.",
+        "evidence": {
+          "audit_sha256": "69008aa6c8d29df88ca1810fee066bef4d32bc120d41c336b37fb7fc3bee44f8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "eff2e160bebed451d0a2c50db6ba3f232ae09501a3fe07608ccc6e67da15e2f2"
+        },
+        "nonvacuity": "Powers of two exceed every fixed natural threshold, and arbitrarily large ones have nonempty exterior-square spaces. Both order inequalities constrain the actual moment maps on this domain, including the ε < 1 range forced by a fixed c at large sizes.",
+        "preparer": "site-publication-d4b8a1458cca7839a379655f1852b5255c1bcfb2",
+        "reviewer": "site-review-r_Wew4ABN5Q9yHaDfROl_vJZXeqwzpO7ZM7KDx0wqaE",
+        "source_sha256": "963842b484c3c3772f28040660dae7c16d27b9c29a59623950a26d9e5c72abd8",
+        "target_digest": "33f39a55bb205fdb3f24e9ae741a06159f7193197a46a178653c732d83d102a8"
+      },
       "source": {
         "authors": [
           "Iordanis Kerenidis"
@@ -34,7 +58,7 @@
         "revision": "d4b8a1458cca7839a379655f1852b5255c1bcfb2",
         "sha256": "963842b484c3c3772f28040660dae7c16d27b9c29a59623950a26d9e5c72abd8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "33f39a55bb205fdb3f24e9ae741a06159f7193197a46a178653c732d83d102a8"
     }
   }
